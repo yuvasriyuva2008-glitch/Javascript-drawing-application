@@ -1,0 +1,77 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Creative Drawing Studio</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>🎨 Creative Drawing Studio</h1>
+            <p>Express your creativity on canvas</p>
+        </header>
+
+        <div class="toolbar">
+
+            <!-- Shape Selection -->
+            <div class="tool">
+                <label>Select Shape</label>
+                <select id="shape">
+                    <option value="freehand">Freehand</option>
+                    <option value="line">Line</option>
+                    <option value="rectangle">Rectangle</option>
+                    <option value="circle">Circle</option>
+                </select>
+            </div>
+
+            <!-- Drawing Color -->
+            <div class="tool">
+                <label>Drawing Color</label>
+                <input type="color" id="color" value="#000000">
+            </div>
+
+            <!-- Line Width -->
+            <div class="tool">
+                <label>Line Width</label>
+                <input type="range" id="width"
+                       min="1" max="30" value="3">
+                <span id="widthValue">3 px</span>
+            </div>
+
+            <!-- Eraser -->
+            <button id="eraser">Eraser</button>
+
+            <!-- Clear Canvas -->
+            <button id="clear">Clear Canvas</button>
+
+        </div>
+
+        <!-- Drawing Area -->
+        <div class="canvas-container">
+
+            <canvas id="drawingCanvas"
+                    width="1000"
+                    height="500">
+            </canvas>
+
+        </div>
+
+        <footer>
+            <p>Created using HTML, CSS and JavaScript</p>
+        </footer>
+
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>
